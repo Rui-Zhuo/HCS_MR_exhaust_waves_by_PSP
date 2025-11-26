@@ -18,20 +18,20 @@
 % Last change: 2021-03-08
 % ***********************************************
 clear; close all;
-case_index = 1;
+case_index = 10;
 time_period = 0; % 0 show whole; 1 save inside; 2 save outside
 save_or_not = 0;
 %% list of cases
-num_case = 12;
+num_case = 1;
 case_lst = 1 : 1 : num_case;
 case_enc_lst = [5,5,5,5,5,6,6, ...
     6,8,8,8,8];
 case_day_lst = ['20200529';'20200601';'20200604';'20200601';'20200608';'20200919';'20200920'; ...
     '20200925';'20210429';'20210429';'20210429';'20210429'];
 plot_beg_lst = ['22:00:01';'15:35:01';'03:00:01';'19:48:01';'11:00:01';'23:00:01';'20:45:01'; ...
-    '13:30:01';'00:50:01';'07:50:01';'09:20:01';'13:37:01'];
+    '13:30:01';'00:50:01';'07:55:00';'09:20:01';'13:37:01'];
 plot_end_lst = ['22:59:59';'16:24:59';'08:29:59';'19:56:59';'11:13:59';'23:05:59';'20:59:59'; ...
-    '13:35:59';'00:59:59';'08:39:59';'09:29:59';'13:44:59'];
+    '13:35:59';'00:59:59';'08:40:00';'09:29:59';'13:44:59'];
 Vdata_lst = ['spc';'spi';'spc';'spi';'spi';'spc';'spc'; ...
     'spi';'spi';'spi';'spi';'spi'];
 exht_beg_lst = ['22:26:00';'15:53:00';'04:00:00';'19:51:00';'11:05:30';'23:02:30';'20:53:40'; ...
@@ -298,8 +298,8 @@ cc_Np_V_para = calc_CC(waveNp,waveV_para);
 % V_group_vec(13,:) = PoyntingFlux_r(16,:)./psdtrace(47,:)*mu0*2e15;
 % period = [0.22,0.28,0.37,0.48,0.62,0.81,1.05,1.36,1.76,2.29,2.97,3.85,5.00];
 %% plot figures
-w_base = 0.12; h_base  = 0.05;
-height = 0.14; width1 = 0.7; width2 = 0.7; space = 0.01;
+w_base = 0.12; h_base  = 0.2;
+height = 0.2; width1 = 0.7; width2 = 0.7; space = 0.005;
 %% plot sigma_m
 % subplot('position',[w_base,h_base+height*2+space*2,width1,height]) % sigma_m
 %     h = pcolor(time_seq,freq,sigma_m);
@@ -316,90 +316,90 @@ height = 0.14; width1 = 0.7; width2 = 0.7; space = 0.01;
 %     ylabel('\sigma_m')
 %     set(gca,'xticklabel',[],'yticklabel',[]); % 不显示y坐标轴刻度
 %% plot cc(|B|,N)
-subplot('position',[w_base,h_base+height*5+space*5,width1,height])
-    h = pcolor(time_seq,freq,cc_B_Np);
-    set(h,'LineStyle','none')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
-    colormap jet; colorbar
-    vertical_marks(exht_beg,exht_end,'-m');
-    vertical_marks(back_beg,back_end,'-k');
-%     xlabel(['Time [' unit ']']);
-    yyaxis left
-    ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
-    yyaxis right
-    ylabel('cc(|B|,Np)')
-    datetick('x','HH:MM')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
+% subplot('position',[w_base,h_base+height*5+space*5,width1,height])
+%     h = pcolor(time_seq,freq,cc_B_Np);
+%     set(h,'LineStyle','none')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
+%     colormap jet; colorbar
+%     vertical_marks(exht_beg,exht_end,'-m');
+%     vertical_marks(back_beg,back_end,'-k');
+% %     xlabel(['Time [' unit ']']);
+%     yyaxis left
+%     ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
+%     yyaxis right
+%     ylabel('cc(|B|,Np)')
+%     datetick('x','HH:MM')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
 %% plot cc(B_para,V_para)
-subplot('position',[w_base,h_base+height*4+space*4,width1,height])
-    h = pcolor(time_seq,freq,cc_B_para_V_para);
-    set(h,'LineStyle','none')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
-    colormap jet; colorbar
-    vertical_marks(exht_beg,exht_end,'-m');
-    vertical_marks(back_beg,back_end,'-k');
-%     xlabel(['Time [' unit ']']);
-    yyaxis left
-    ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
-    yyaxis right
-    ylabel('cc(B_{//},V_{//})')
-    datetick('x','HH:MM')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
+% subplot('position',[w_base,h_base+height*4+space*4,width1,height])
+%     h = pcolor(time_seq,freq,cc_B_para_V_para);
+%     set(h,'LineStyle','none')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
+%     colormap jet; colorbar
+%     vertical_marks(exht_beg,exht_end,'-m');
+%     vertical_marks(back_beg,back_end,'-k');
+% %     xlabel(['Time [' unit ']']);
+%     yyaxis left
+%     ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
+%     yyaxis right
+%     ylabel('cc(B_{//},V_{//})')
+%     datetick('x','HH:MM')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
 %% plot cc(B_perp1,V_perp1)
-subplot('position',[w_base,h_base+height*3+space*3,width1,height])
-    h = pcolor(time_seq,freq,cc_B_perp1_V_perp1);
-    set(h,'LineStyle','none')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
-    colormap jet; colorbar
-    vertical_marks(exht_beg,exht_end,'-m');
-    vertical_marks(back_beg,back_end,'-k');
-%     xlabel(['Time [' unit ']']);
-    yyaxis left
-    ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
-    yyaxis right
-    ylabel('cc(B_{\perp 1},V_{\perp1})')
-    datetick('x','HH:MM')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
+% subplot('position',[w_base,h_base+height*3+space*3,width1,height])
+%     h = pcolor(time_seq,freq,cc_B_perp1_V_perp1);
+%     set(h,'LineStyle','none')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
+%     colormap jet; colorbar
+%     vertical_marks(exht_beg,exht_end,'-m');
+%     vertical_marks(back_beg,back_end,'-k');
+% %     xlabel(['Time [' unit ']']);
+%     yyaxis left
+%     ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
+%     yyaxis right
+%     ylabel('cc(B_{\perp 1},V_{\perp1})')
+%     datetick('x','HH:MM')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
 %% plot cc(B_perp2,V_perp2)
-subplot('position',[w_base,h_base+height*2+space*2,width1,height])
-    h = pcolor(time_seq,freq,cc_B_perp2_V_perp2);
-    set(h,'LineStyle','none')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
-    colormap jet; colorbar
-    vertical_marks(exht_beg,exht_end,'-m');
-    vertical_marks(back_beg,back_end,'-k');
-%     xlabel(['Time [' unit ']']);
-    yyaxis left
-    ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
-    yyaxis right
-    ylabel('cc(B_{\perp 2},V_{\perp 2})')
-    datetick('x','HH:MM')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
+% subplot('position',[w_base,h_base+height*2+space*2,width1,height])
+%     h = pcolor(time_seq,freq,cc_B_perp2_V_perp2);
+%     set(h,'LineStyle','none')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
+%     colormap jet; colorbar
+%     vertical_marks(exht_beg,exht_end,'-m');
+%     vertical_marks(back_beg,back_end,'-k');
+% %     xlabel(['Time [' unit ']']);
+%     yyaxis left
+%     ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
+%     yyaxis right
+%     ylabel('cc(B_{\perp 2},V_{\perp 2})')
+%     datetick('x','HH:MM')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
 %% plot cc(N,V_para)
-subplot('position',[w_base,h_base+height*1+space*1,width1,height])
-    h = pcolor(time_seq,freq,cc_Np_V_para);
-    set(h,'LineStyle','none')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
-    colormap jet; colorbar
-    vertical_marks(exht_beg,exht_end,'-m');
-    vertical_marks(back_beg,back_end,'-k');
-%     xlabel(['Time [' unit ']']);
-    yyaxis left
-    ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
-    yyaxis right
-    ylabel('cc(Np,V_{//})')
-    datetick('x','HH:MM')
-    xlim([time_seq(1),time_seq(length(time_seq))])
-    set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
+% subplot('position',[w_base,h_base+height*1+space*1,width1,height])
+%     h = pcolor(time_seq,freq,cc_Np_V_para);
+%     set(h,'LineStyle','none')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
+%     colormap jet; colorbar
+%     vertical_marks(exht_beg,exht_end,'-m');
+%     vertical_marks(back_beg,back_end,'-k');
+% %     xlabel(['Time [' unit ']']);
+%     yyaxis left
+%     ylabel('freq. [Hz]'); ylim([ylim_min ylim_max])
+%     yyaxis right
+%     ylabel('cc(Np,V_{//})')
+%     datetick('x','HH:MM')
+%     xlim([time_seq(1),time_seq(length(time_seq))])
+%     set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
 %% plot V_{group}
 % subplot('position',[w_base,h_base+height*0+space*0,width2,height]) % V_group
 %     h = pcolor(time_seq,period,V_group_vec);
@@ -415,24 +415,24 @@ subplot('position',[w_base,h_base+height*1+space*1,width1,height])
 %     xlim([time_seq(1),time_seq(length(time_seq))])
 %     title('V_{group} [km/s]')
 %% plot theta_{kB_0}
-% subplot('position',[w_base,h_base+height*2+space*2,width1,height]) % theta_kB0
-%     h = pcolor(time_seq,freq,theta_k_B0);
-%     set(h,'LineStyle','none')
-%     xlim([time_seq(1),time_seq(length(time_seq))])
-%     set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
-%     colormap jet; colorbar
-%     vertical_marks(exht_beg,exht_end,'-m');
-%     vertical_marks(back_beg,back_end,'-k');
-% %     xlabel(['Time [' unit ']']);
-%     yyaxis left
-%     ylabel('Freq. [Hz]'); ylim([ylim_min ylim_max])
-%     yyaxis right
-%     ylabel('$\theta_{\rm kB_0}$','interpreter','latex')
-%     set(gca,'ytick',[],'yticklabel',[]); % 不显示y坐标轴刻度
-%     grid off
-%     datetick('x','HH:MM')
-%     xlim([time_seq(1),time_seq(length(time_seq))])
-%     set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
+subplot('position',[w_base,h_base+height*0+space*0,width1,height]) % theta_kB0
+    h = pcolor(time_seq,freq,theta_k_B0);
+    set(h,'LineStyle','none')
+    xlim([time_seq(1),time_seq(length(time_seq))])
+    set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
+    colormap jet; colorbar
+    vertical_marks(exht_beg,exht_end,'-m');
+    vertical_marks(back_beg,back_end,'-k');
+%     xlabel(['Time [' unit ']']);
+    yyaxis left
+    ylabel('Freq. [Hz]'); ylim([ylim_min ylim_max])
+    yyaxis right
+    ylabel('$\theta_{\rm kB_0} [deg.]$','interpreter','latex')
+    set(gca,'ytick',[],'yticklabel',[]); % 不显示y坐标轴刻度
+    grid off
+    datetick('x','HH:MM')
+    xlim([time_seq(1),time_seq(length(time_seq))])
+    set(gca,'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
 %% plot PSD(N)
 % subplot('position',[w_base,h_base+height*1+space*1,width1,height]) % PSD(B_para)/PSD(B_trace)
 %     h = pcolor(time_seq,freq,log(psdN));
@@ -447,26 +447,26 @@ subplot('position',[w_base,h_base+height*1+space*1,width1,height])
 %     xlim([time_seq(1),time_seq(length(time_seq))])
 %     set(gca,'xticklabel',[]); % 不显示x坐标轴刻度
 %% plot PSD(B_{trace})
-% subplot('position',[w_base,h_base+height*1+space*1,width1,height]) % PSD(B_para)/PSD(B_trace)
-%     h = pcolor(time_seq,freq,log(psdtrace));
-%     set(h,'LineStyle','none')
-%     xlim([time_seq(1),time_seq(length(time_seq))])
-%     set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
-%     colormap jet; colorbar;
-%     vertical_marks(exht_beg,exht_end,'-m');
-%     vertical_marks(back_beg,back_end,'-k');
-% %     xlabel(['Time [' unit ']']);
-%     yyaxis left
-%     ylabel('Freq. [Hz]'); ylim([ylim_min ylim_max])
-%     yyaxis right
-%     ylabel('$log[{\rm PSD}({\rm B}_{trace})]$','interpreter','latex')
-%     set(gca,'ytick',[],'yticklabel',[]); % 不显示y坐标轴刻度
-%     grid off
-%     datetick('x','HH:MM')
-%     xlim([time_seq(1),time_seq(length(time_seq))])
-%     set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
+subplot('position',[w_base,h_base+height*2+space*2,width1,height]) % PSD(B_para)/PSD(B_trace)
+    h = pcolor(time_seq,freq,log(psdtrace));
+    set(h,'LineStyle','none')
+    xlim([time_seq(1),time_seq(length(time_seq))])
+    set(gca,'yscale','log','linewidth',linewidth,'fontsize',fontsize,'tickdir','out');
+    colormap jet; colorbar;
+    vertical_marks(exht_beg,exht_end,'-m');
+    vertical_marks(back_beg,back_end,'-k');
+%     xlabel(['Time [' unit ']']);
+    yyaxis left
+    ylabel('Freq. [Hz]'); ylim([ylim_min ylim_max])
+    yyaxis right
+    ylabel('$log[{\rm PSD}({\rm B}_{trace})]$','interpreter','latex')
+    set(gca,'ytick',[],'yticklabel',[]); % 不显示y坐标轴刻度
+    grid off
+    datetick('x','HH:MM')
+    xlim([time_seq(1),time_seq(length(time_seq))])
+    set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
 %% plot PSD(B_{para})/PSD(B_{trace}
-subplot('position',[w_base,h_base+height*0+space*0,width2,height]) % PSD(B_para)/PSD(B_trace)
+subplot('position',[w_base,h_base+height*1+space*1,width2,height]) % PSD(B_para)/PSD(B_trace)
     h = pcolor(time_seq,freq,Bcompress);
     set(h,'LineStyle','none')
     xlim([time_seq(1),time_seq(length(time_seq))])
@@ -483,6 +483,7 @@ subplot('position',[w_base,h_base+height*0+space*0,width2,height]) % PSD(B_para)
     grid off
     datetick('x','HH:MM')
     xlim([time_seq(1),time_seq(length(time_seq))])
+    set(gca,'xticklabel',[],'XMinorTick','on','ycolor','k'); % 不显示x坐标轴刻度
 %% plot theta_{dbB_0}
 % subplot(3,2,3) % theta_db_B0_2D
 %     h = pcolor(time_seq,freq,theta_db_B0_2D);
