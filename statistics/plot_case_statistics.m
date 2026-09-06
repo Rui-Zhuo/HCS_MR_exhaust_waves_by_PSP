@@ -1,11 +1,14 @@
 clear; close all;
+project_root = fileparts(fileparts(mfilename('fullpath')));
+addpath(project_root);
+cfg = hcs.default_config();
 stamp = 'plotted by plot\_case\_statistics.m';
-save_or_not = 0;
+save_or_not = cfg.save_outputs;
 slt_or_not = 1;
 %% import data
-work_dir = 'E:\Research\Work\waves_in_exhaust_region\cases\statistics\';
+work_dir = cfg.statistics_root;
 qual_dir = 'theta_k_B0_mean';
-data_file = [work_dir,qual_dir,'_delta_sign.csv'];
+data_file = fullfile(work_dir, [qual_dir, '_delta_sign.csv']);
 data_mat = importdata(data_file);
 %% extract data
 data_size = size(data_mat);

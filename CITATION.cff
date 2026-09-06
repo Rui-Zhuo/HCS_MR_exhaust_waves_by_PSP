@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article."
+title: "Waves in PSP Heliospheric Current-Sheet Reconnection Exhausts"
+type: software
+authors:
+  - family-names: Zhuo
+    given-names: Rui
+repository-code: "https://github.com/Rui-Zhuo/HCS_MR_exhaust_waves_by_PSP"
+preferred-citation:
+  type: article
+  title: "Oblique Compressible Waves in the Reconnection Exhaust Region Embedded in the Inner Heliospheric Current Sheet Observed by Parker Solar Probe"
+  authors:
+    - family-names: Zhuo
+      given-names: Rui
+    - family-names: He
+      given-names: Jiansen
+    - family-names: Duan
+      given-names: Die
+    - family-names: Zhu
+      given-names: Xingyu
+    - family-names: Hou
+      given-names: Chuanpeng
+  journal: "The Astrophysical Journal"
+  year: 2024
+  volume: 969
+  issue: 1
+  start: 47
+  doi: "10.3847/1538-4357/ad4bd9"
+  url: "https://iopscience.iop.org/article/10.3847/1538-4357/ad4bd9"
