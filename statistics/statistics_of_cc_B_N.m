@@ -1,3 +1,7 @@
+% STATISTICS_OF_CC_B_N Compare magnetic-magnitude/density wavelet correlation.
+% Input matrices are frequency x time; normalized correlation lies in [-1,1].
+% Positive/negative values indicate in-phase/antiphase fluctuations.
+
 clear; close all;
 project_root = fileparts(fileparts(mfilename('fullpath')));
 addpath(project_root);
@@ -71,9 +75,10 @@ if slt_freq == 0
     mean_delta_sign = sign(mean_delta_lst);
     cm_delta_sign = sign(cm_delta_lst);
     if save_or_not == 1
+        hcs.ensure_directory(cfg.statistics_root);
         freq_arr_comp = importdata(fullfile(work_dir, case_dir_lst(1,:), 'freq.csv'));
-        writematrix([freq_arr_comp.';mean_delta_sign], fullfile(work_dir, 'cc_B_N_mean_delta_sign.csv'));
-        writematrix([freq_arr_comp.';cm_delta_sign], fullfile(work_dir, 'cc_B_N_cm_delta_sign.csv'));
+        writematrix([freq_arr_comp.';mean_delta_sign], fullfile(cfg.statistics_root, 'cc_B_N_mean_delta_sign.csv'));
+        writematrix([freq_arr_comp.';cm_delta_sign], fullfile(cfg.statistics_root, 'cc_B_N_cm_delta_sign.csv'));
     end
 elseif slt_freq == 1
     freq_slt = 0.15;

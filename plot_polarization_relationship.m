@@ -1,5 +1,9 @@
 % Plot wave polarization and compressibility diagnostics for one PSP event.
 % The event catalog and paths are defined in the +hcs package.
+% Input: FIELDS RTN B [nT], SWEAP velocity [km/s], density [cm^-3].
+% Output CSV matrices have frequency rows and time columns.
+% Run modes 1 and 2 separately to produce the inside/outside pair.
+% Retained optional electric-field helpers are inactive in this entry point.
 clear; close all;
 project_root = fileparts(mfilename('fullpath'));
 addpath(project_root);
@@ -99,11 +103,11 @@ end
 if time_period == 2
     data_beg_time = back_beg_epoch; data_end_time = back_end_epoch;
 end
-%% emliminate bad points
+%% Mask invalid magnetic-field and density samples
 Brtn(abs(Brtn)>1e3)=nan;
 % Vrtn(general_flag~=0,:)=nan;
 Np(Np<0)=nan;
-%% interp into standard time
+%% Interpolate onto the common nominal 0.5-second time grid
 % E_time = linspace(0,data_end_time - data_beg_time, floor((data_end_time - data_beg_time)*86400/0.034));
 nTime = floor((data_end_time - data_beg_time)*86400/dTime);
 std_time = linspace(data_beg_time - data_beg_time, data_end_time - data_beg_time, nTime);
@@ -176,7 +180,7 @@ theta_k_B0 = get_theta_k_B0(kr,kt,kn,localBr,localBt,localBn);
 %% calculate ratio of W_max to W_min
 % fprintf('the ratio of W_max to W_mid is: %f \n',W_max./W_mid);
 % fprintf('the ratio of W_mid to W_min is: %f \n',W_mid./W_min);
-%% calculate LB-FAC coordinate
+%% Construct local magnetic-field-aligned coordinates (frequency x time)
 e_flow = zeros(3,num_epoch);
 for i_epoch = 1 : num_epoch
     Vr_sub = Vr(i_epoch);
@@ -505,7 +509,7 @@ subplot('position',[w_base,h_base+height*1+space*1,width2,height]) % PSD(B_para)
 %     xlim([time_seq(1),time_seq(length(time_seq))])
 %% sgtitle
 % sgtitle(case_day);
-%% save theta_{kB0}, PSD(B_para)/PSD(B_trace), cc(|B|,Np) and figure
+%% Export the frequency axis and the selected inside/outside diagnostics
 if save_or_not == 1
     hcs.ensure_directory(save_dir);
     writematrix(freq, fullfile(save_dir, 'freq.csv'));
@@ -540,7 +544,8 @@ function sigma_E = get_sigma_E_prime(wt_delta_Et_prime,wt_delta_En_prime)
     sigma_E = up ./ down ;
 end
 function [kr,kt,kn,dBr,dBt,dBn,planarity,ellipse,W_max,W_mid,W_min] = get_SVD(Br, Bt, Bn, fs)
-  % calculte wave vector k by SVD method
+  % The smallest right singular vector estimates the unsigned k direction.
+  % The largest right singular vector gives the dominant fluctuation axis.
     [wt_Br, ~] = get_cwt(double(Br),fs,0.01,100);
     [wt_Bt, ~] = get_cwt(double(Bt),fs,0.01,100);
     [wt_Bn, ~] = get_cwt(double(Bn),fs,0.01,100);
@@ -644,6 +649,7 @@ function theta_db_B0_2D = get_theta_db_B0(dBr,dBt,dBn,localBr,localBt,localBn)
      theta_db_B0_2D = 90 - abs(acosd(cos_theta_db_B0_2D)-90);
 end
 function theta_k_B0 = get_theta_k_B0(kr,kt,kn,localBr,localBt,localBn)
+% Fold the SVD sign ambiguity into [0,90] degrees; k and -k are equivalent.
     k_size = size(kr);
     cos_theta_k_B0 = zeros(k_size);
     for i = 1:k_size(1)
@@ -674,6 +680,7 @@ function [wt_Et_prime,wt_En_prime] = get_wt_E_prime(wt_Et,wt_En,local_Vx,local_V
     end
 end
 function [result,f1] = get_cwt(Data,Fs,freq_min,freq_max)
+% Complex Morlet transform; rows follow returned frequency f1 [Hz].
     tlen = numel(Data);
     freq_max = min(freq_max, Fs / 2);
     if freq_min >= freq_max
@@ -686,7 +693,7 @@ end
 function [CC_arr] = calc_CC(wave1,wave2)
     %This function used to calculate the coherency of two signals wave1 and
     %wave2 via CC = Re(WaWb*)/|Wa||Wb|
-%   Detailed explanation goes here
+% Zero-amplitude coefficients may produce nonfinite correlation values.
     CC_arr = real(wave1.*conj(wave2))./abs(wave1)./abs(wave2);
 end
 function vertical_marks(mark_beg,mark_end,linestyle)

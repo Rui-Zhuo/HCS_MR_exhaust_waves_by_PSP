@@ -1,3 +1,7 @@
+% STATISTICS_OF_PSD_RATIO Compare parallel/trace magnetic power fractions.
+% Input matrices are frequency x time; the power ratio is dimensionless.
+% slt_freq=0 makes per-event plots; slt_freq=1 compares all catalog events.
+
 clear; close all;
 project_root = fileparts(fileparts(mfilename('fullpath')));
 addpath(project_root);
@@ -65,8 +69,9 @@ if slt_freq == 0
     mean_delta_lst = mean_inside_lst - mean_outside_lst;
     mean_delta_sign = sign(mean_delta_lst);
     if save_or_not == 1
+        hcs.ensure_directory(cfg.statistics_root);
         freq_arr_comp = importdata(fullfile(work_dir, case_dir_lst(1,:), 'freq.csv'));
-        writematrix([freq_arr_comp.';mean_delta_sign], fullfile(work_dir, 'PSD_ratio_mean_delta_sign.csv'));
+        writematrix([freq_arr_comp.';mean_delta_sign], fullfile(cfg.statistics_root, 'PSD_ratio_mean_delta_sign.csv'));
     end
 elseif slt_freq == 1
     freq_slt = 0.1;

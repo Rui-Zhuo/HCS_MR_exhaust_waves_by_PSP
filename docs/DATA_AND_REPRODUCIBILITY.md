@@ -37,3 +37,13 @@ Each event has its own directory under `HCS_ANALYSIS_ROOT`, for example `2021042
 The repository can reproduce the wavelet/SVD polarization, magnetic compressibility, density–magnetic-field correlation, and their supplied statistical visualizations after the listed PSP products are installed. The phase-differencing producer used for `Vphase_*` and `theta_Vph_b0_*` is absent from the historical repository snapshot. The two phase-speed statistics scripts are retained because they are part of the published analysis chain, but they require those precomputed inputs.
 
 No stochastic algorithms are used. Numerical results can still vary slightly with MATLAB/Wavelet Toolbox versions, CDF reprocessing versions, and floating-point implementation.
+
+## Local archive and organization
+
+The existing research archive can remain at `F:\Project\HCS_MR_exhaust_waves_by_PSP\RESULT`. Set `HCS_ANALYSIS_ROOT` to its `cases` subdirectory to use existing derived CSV products. Generated statistical figures and sign tables are written under `<analysis-root>/statistics`; older root-level sign tables can be copied into that subdirectory if needed.
+
+`startup.m` configures MATLAB paths, and `configure_local.example.m` is a template for the ignored `configure_local.m`. Keep raw CDF files, large saved workspaces, presentation drafts, and exploratory results outside the tracked research-code distribution.
+
+The phase-angle script defaults to statistical case 10 in per-event mode; the phase-speed/Alfvén-speed script defaults to case 1. Select `slt_freq=1` for their multi-event comparisons. Both require external phase-differencing products; the latter also reads raw CDF measurements. All raw-data entry points load both SPC and SPI before selecting the catalog instrument and require the external NASA SPDF MATLAB CDF reader.
+
+The five README figures are extracted from the published PDF and are documented in `figures/README.md`. They are reference results, not a claim of successful regeneration. Local MATLAB tests were attempted during organization on 2026-11-18 but could not start because the installed license had expired (License Manager Error -10).

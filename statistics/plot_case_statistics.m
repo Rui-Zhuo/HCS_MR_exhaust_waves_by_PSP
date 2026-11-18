@@ -1,3 +1,7 @@
+% PLOT_CASE_STATISTICS Display the sign of inside-minus-outside statistics.
+% Input: a frequency header row followed by one row per event.
+% Run a statistics script with slt_freq=0 and output saving enabled first.
+
 clear; close all;
 project_root = fileparts(fileparts(mfilename('fullpath')));
 addpath(project_root);
@@ -14,11 +18,14 @@ data_mat = importdata(data_file);
 data_size = size(data_mat);
 
 case_arr = 1:(data_size(1)-1);
-case_slt_ind = [1:8,10:13];
+% Use all available event rows; older tables may contain extra events.
+case_slt_ind = 1:numel(case_arr);
 case_slt = case_arr(case_slt_ind);
 
 freq_arr = data_mat(1,:).';
-freq_slt_ind = 21:37;
+% Retain the historical displayed frequency bins when present.
+freq_slt_ind = 21:min(37, numel(freq_arr));
+assert(~isempty(freq_slt_ind), 'The table must contain at least 21 frequency bins.');
 freq_slt = freq_arr(freq_slt_ind).';
 
 qual_mat = data_mat(2:end,freq_slt_ind).';

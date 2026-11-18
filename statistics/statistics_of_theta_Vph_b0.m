@@ -1,3 +1,8 @@
+% STATISTICS_OF_THETA_VPH_B0 Plot phase-velocity angles relative to local B.
+% Requires external phase-differencing products in time x period orientation.
+% Angles span 0 to 180 degrees; this script does not generate phase velocities.
+% The historical slt_freq=0 default processes statistical case 10 only.
+
 clear; close all;
 project_root = fileparts(fileparts(mfilename('fullpath')));
 addpath(project_root);
@@ -69,7 +74,8 @@ if slt_freq == 0
     cm_delta_lst = cm_inside_lst - cm_outside_lst;
     cm_delta_sign = sign(cm_delta_lst);
     if save_or_not == 1
-        writematrix([freq_arr;cm_delta_sign], fullfile(work_dir, 'theta_Vph_b0_cm_delta_sign.csv'));
+        hcs.ensure_directory(cfg.statistics_root);
+        writematrix([freq_arr;cm_delta_sign], fullfile(cfg.statistics_root, 'theta_Vph_b0_cm_delta_sign.csv'));
     end
 elseif slt_freq == 1
     freq_slt = 0.15;

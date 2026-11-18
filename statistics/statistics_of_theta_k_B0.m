@@ -1,3 +1,7 @@
+% STATISTICS_OF_THETA_K_B0 Compare folded wavevector angles inside/outside.
+% Input matrices are frequency x time; angles are in degrees (0 to 90).
+% slt_freq=0 processes each event; slt_freq=1 compares all events near 0.1 Hz.
+
 clear; close all;
 project_root = fileparts(fileparts(mfilename('fullpath')));
 addpath(project_root);
@@ -71,9 +75,10 @@ if slt_freq == 0
     mean_delta_sign = sign(mean_delta_lst);
     cm_delta_sign = sign(cm_delta_lst);
     if save_or_not == 1
+        hcs.ensure_directory(cfg.statistics_root);
         freq_arr_comp = importdata(fullfile(work_dir, case_dir_lst(1,:), 'freq.csv'));
-        writematrix([freq_arr_comp.';mean_delta_sign], fullfile(work_dir, 'theta_k_B0_mean_delta_sign.csv'));
-        writematrix([freq_arr_comp.';cm_delta_sign], fullfile(work_dir, 'theta_k_B0_cm_delta_sign.csv'));
+        writematrix([freq_arr_comp.';mean_delta_sign], fullfile(cfg.statistics_root, 'theta_k_B0_mean_delta_sign.csv'));
+        writematrix([freq_arr_comp.';cm_delta_sign], fullfile(cfg.statistics_root, 'theta_k_B0_cm_delta_sign.csv'));
     end
 elseif slt_freq == 1
     freq_slt = 0.1;

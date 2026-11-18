@@ -9,6 +9,8 @@ codegen/
 data/
 outputs/
 tmp/
+configure_local.m
+*.log
 
 # OS and editor files
 .DS_Store

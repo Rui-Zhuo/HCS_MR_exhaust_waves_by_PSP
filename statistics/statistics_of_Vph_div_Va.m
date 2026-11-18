@@ -1,3 +1,8 @@
+% STATISTICS_OF_VPH_DIV_VA Compare phase speed to local Alfven speed.
+% Requires time x period phase speeds in km/s and the raw PSP CDF products.
+% Magnetic field is in nT and density in cm^-3 before the SI conversion.
+% The historical slt_freq=0 default processes statistical case 1 only.
+
 clear; close all;
 project_root = fileparts(fileparts(mfilename('fullpath')));
 addpath(project_root);
