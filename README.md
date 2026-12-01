@@ -1,5 +1,9 @@
 # Oblique Compressible Waves in PSP Reconnection Exhausts
 
+![Conceptual side view of heliospheric current-sheet reconnection, contrasting counter-streaming strahl in the main event with dropout in separate events](figures/hcs_reconnection_summary.png)
+
+*Conceptual synthesis of the article, not to scale. The main event combines an antisunward jet with counter-streaming strahl, motivating the inferred neighboring-X-line, closed-field geometry. The separate lower panel contrasts strahl dropout on fields disconnected from the Sun in other events; dropout does not mean that all electrons are absent. Gold arrows summarize the inferred oblique wave propagation from exhaust edges toward the center and outward. [Scientific basis and generation details](figures/README.md#conceptual-summary-illustration).*
+
 MATLAB research code for investigating waves in magnetic-reconnection exhausts embedded in the inner heliospheric current sheet (HCS), using Parker Solar Probe (PSP) FIELDS and SWEAP observations. A detailed Encounter 8 event and a comparison of 12 events from Encounters 5, 6, and 8 reveal enhanced compressibility and predominantly oblique wave propagation inside the exhausts.
 
 Associated article: **Rui Zhuo et al., “Oblique Compressible Waves in the Reconnection Exhaust Region Embedded in the Inner Heliospheric Current Sheet Observed by Parker Solar Probe,” The Astrophysical Journal 969, 47 (2024).** [Open-access PDF](paper/Zhuo_et_al_2024_ApJ_969_47.pdf) · [DOI: 10.3847/1538-4357/ad4bd9](https://doi.org/10.3847/1538-4357/ad4bd9)
@@ -11,30 +15,6 @@ Associated article: **Rui Zhuo et al., “Oblique Compressible Waves in the Reco
 3. **Resolve wave properties.** Apply the complex Morlet wavelet transform and magnetic SVD to estimate the unsigned wavevector direction. Calculate the parallel magnetic-power fraction and magnetic-magnitude/density wavelet correlation.
 4. **Compare exhaust and background.** Export frequency-by-time matrices separately for the inside and outside intervals. Compare their distributions across 12 events near a chosen frequency; phase-velocity statistics additionally require external precomputed products.
 5. **Interpret the observations.** Relate compressibility and propagation angles to the reconnecting magnetic geometry. Possible wave branches are discussed in the paper; a single diagnostic does not uniquely identify the mode.
-
-### Key results
-
-These five figures are extracted directly from the published PDF. They show the published reference results, not a newly executed analysis; see [provenance and attribution](figures/README.md).
-
-**Figure 1 — Event overview.** Magnetic-field, plasma, and electron measurements establish the Encounter 8 reconnection-exhaust context.
-
-![Published Figure 1: event overview](figures/figure_01_event_overview.jpg)
-
-**Figure 2 — Wave diagnostics.** Trace magnetic power, parallel-power fraction, and wavevector angle distinguish the exhaust from its background. Magnetic SVD leaves a 180-degree directional ambiguity, so the displayed angle spans 0–90 degrees.
-
-![Published Figure 2: wave diagnostics](figures/figure_02_wave_diagnostics.jpg)
-
-**Figure 5 — Physical interpretation.** Reconnecting field geometry and the PSP trajectory provide context for the inferred wave propagation pattern.
-
-![Published Figure 5: reconnection geometry](figures/figure_05_reconnection_geometry.jpg)
-
-**Figure 6 — Compressibility across 12 events.** Parallel-to-trace magnetic power distributions compare the background and exhaust near 0.1 Hz.
-
-![Published Figure 6: compressibility statistics](figures/figure_06_compressibility_statistics.jpg)
-
-**Figure 7 — Propagation across 12 events.** The angle distributions show the prevalence of quasi-perpendicular propagation inside the exhausts. Refer to the original captions for color conventions; historical local plot exports may use different colors.
-
-![Published Figure 7: propagation statistics](figures/figure_07_propagation_statistics.jpg)
 
 ## Repository layout
 
@@ -49,7 +29,7 @@ HCS_MR_exhaust_waves_by_PSP/           # Local checkout: CODE/
 │   └── *.m                          # Constants and utilities
 ├── statistics/                      # Six statistical plotting scripts
 ├── tests/test_core.m                # Portable helper tests
-├── figures/                         # Five published figures and provenance
+├── figures/                         # Summary schematic, published figures, and provenance
 ├── paper/                           # Open-access publication PDF
 ├── references/paper.bib              # Article citation
 ├── CITATION.cff                     # GitHub citation metadata
@@ -178,3 +158,27 @@ The article and extracted figures are available under [CC BY 4.0](https://creati
 ## Acknowledgments
 
 We thank the NASA Parker Solar Probe mission and the FIELDS and SWEAP teams for their observations, and NASA SPDF/CDAWeb for data access. The article acknowledges support for the Peking University work from NSFC, NKRDPC, and CNSA under grants 42174194, 42241118, 2021YFA0718600, 2022YFF0503800, 42150105, 42204166, D050106, and D050103.
+
+## Key figures
+
+These five figures are extracted directly from the published PDF. They show the published reference results, not a newly executed analysis; see [provenance and attribution](figures/README.md).
+
+**Figure 1 — Event overview.** Magnetic-field, plasma, and electron measurements establish the Encounter 8 reconnection-exhaust context.
+
+![Published Figure 1: event overview](figures/figure_01_event_overview.jpg)
+
+**Figure 2 — Wave diagnostics.** Trace magnetic power, parallel-power fraction, and wavevector angle distinguish the exhaust from its background. Magnetic SVD leaves a 180-degree directional ambiguity, so the displayed angle spans 0–90 degrees.
+
+![Published Figure 2: wave diagnostics](figures/figure_02_wave_diagnostics.jpg)
+
+**Figure 5 — Physical interpretation.** Reconnecting field geometry and the PSP trajectory provide context for the inferred wave propagation pattern.
+
+![Published Figure 5: reconnection geometry](figures/figure_05_reconnection_geometry.jpg)
+
+**Figure 6 — Compressibility across 12 events.** Parallel-to-trace magnetic power distributions compare the background and exhaust near 0.1 Hz.
+
+![Published Figure 6: compressibility statistics](figures/figure_06_compressibility_statistics.jpg)
+
+**Figure 7 — Propagation across 12 events.** The angle distributions show the prevalence of quasi-perpendicular propagation inside the exhausts. Refer to the original captions for color conventions; historical local plot exports may use different colors.
+
+![Published Figure 7: propagation statistics](figures/figure_07_propagation_statistics.jpg)
